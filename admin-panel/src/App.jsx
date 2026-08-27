@@ -1,7 +1,7 @@
 // admin-panel/src/App.jsx
 import React, { useState, useEffect } from 'react';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5002';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://txger-backend.onrender.com';
 
 function App() {
   const [currentTab, setCurrentTab] = useState('bookings'); 
