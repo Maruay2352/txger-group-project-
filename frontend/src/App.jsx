@@ -1,10 +1,8 @@
 // frontend/src/App.jsx
 import React, { useState, useEffect } from 'react';
 
-// ตัวดักจับท่อ API อัตโนมัติข้ามคลาวด์ (ใช้ได้ทั้งเครื่อง localhost:5002 และเซิร์ฟเวอร์จริงบนอินเทอร์เน็ต)
-const API_BASE_URL = window.location.hostname === 'localhost' 
-  ? 'https://txger-backend.onrender.com' 
-  : window.location.origin;
+// ชี้ตรงไปยัง Backend บน Render ตลอดเวลา (ทั้งบน localhost และบน Vercel)
+const API_BASE_URL = 'https://txger-backend.onrender.com';
 
 function LuxuryImageSlideshow({ images, altText }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -27,9 +25,8 @@ function LuxuryImageSlideshow({ images, altText }) {
 }
 
 function App() {
-  // สเตตัสควบคุมแอนิเมชั่นเปิดตัว 2 จังหวะเพื่อความลื่นไหลระดับ 60fps ไร้รอยสะดุด
-  const [isSplashMounted, setIsSplashMounted] = useState(true); // ใช้ถอด Component ออกจาก DOM
-  const [isSplashFading, setIsSplashFading] = useState(false);  // ใช้คุมการเฟด/เลื่อนม่าน
+  const [isSplashMounted, setIsSplashMounted] = useState(true);
+  const [isSplashFading, setIsSplashFading] = useState(false);
 
   const [pageUrlView, setPageUrlView] = useState('main'); 
   const [urlBookingId, setUrlBookingId] = useState('');
@@ -46,12 +43,10 @@ function App() {
   const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
-    // 🎭 แอนิเมชั่นจังหวะที่ 1: เล่นไป 2.5 วินาที แล้วสั่งเริ่มกระบวนการเลื่อนม่านเฟดขึ้นด้านบน
     const fadeTimer = setTimeout(() => {
       setIsSplashFading(true);
     }, 2500);
 
-    // 🎭 แอนิเมชั่นจังหวะที่ 2: พอเลื่อนม่านเสร็จสมบูรณ์ (ผ่านไปอีก 1.2 วินาที) สั่งถอด Splash ออกจากสารระบบถาวร หน้าเว็บหลักจะสแตนด์บายรออย่างสมบูรณ์แบบ
     const unmountTimer = setTimeout(() => {
       setIsSplashMounted(false);
     }, 3700);
@@ -175,7 +170,6 @@ function App() {
         .btn-luxury { transition: all 0.3s ease; }
         .btn-luxury:hover { background-color: #9a8c75 !important; color: white !important; }
 
-        /* 👑 คอนโทรลดีไซน์แอนิเมชั่นระดับมาสเตอร์พีซ (HarmonyOS NEXT Core Mechanics) */
         @keyframes lineGrow { 0% { width: 0%; opacity: 0; } 100% { width: 40%; opacity: 1; } }
         @keyframes txtRise { 0% { transform: translateY(25px); opacity: 0; filter: blur(4px); } 100% { transform: translateY(0); opacity: 1; filter: blur(0); } }
         @keyframes sloganFade { 0% { opacity: 0; letter-spacing: 0px; } 100% { opacity: 0.7; letter-spacing: 3px; } }
@@ -186,7 +180,6 @@ function App() {
           justify-content: center; align-items: center; z-index: 99999;
           transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s ease, visibility 1.2s;
         }
-        /* จังหวะดีดม่านเลื่อนขึ้นฟ้าอย่างนุ่มนวลพริ้วไหว */
         .luxury-splash-bg.fade-out {
           transform: translateY(-100%);
           opacity: 0;
@@ -206,7 +199,6 @@ function App() {
         }
       `}</style>
 
-      {/* 🌟 หน้ากากเปิดตัวแบบถอด Component ทิ้งถาวรเมื่อทำงานเสร็จ ไม่กวนการสตรีมฟรอนต์เอนด์หลัก */}
       {isSplashMounted && (
         <div className={`luxury-splash-bg ${isSplashFading ? 'fade-out' : ''}`}>
           <h1 className="luxury-splash-title">TXGER GROUP</h1>
@@ -215,7 +207,6 @@ function App() {
         </div>
       )}
 
-      {/* 🏛️ โครงสร้างเนื้อหาหลักของเว็บ (รันได้อย่างสมบูรณ์แบบข้ามแรมเครื่องตามสเปคเดิมทั้งหมด) */}
       <header style={{ textAlign: 'center', maxWidth: '900px', margin: '0 auto 60px auto' }}>
         <h1 style={{ color: '#1a1a1a', margin: 0, fontSize: '2.4rem', letterSpacing: '8px', fontWeight: '300' }}>TXGER GROUP</h1>
         <div style={{ width: '40px', height: '1px', backgroundColor: '#9a8c75', margin: '20px auto' }}></div>
@@ -249,7 +240,6 @@ function App() {
         </div>
       </main>
 
-      {/* Pop-up ระบบกรอกบิลชำระเงินลูกค้า */}
       {selectedRoom && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(17, 17, 17, 0.4)', backdropFilter: 'blur(15px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '20px' }}>
           <div style={{ backgroundColor: '#ffffff', padding: '50px', maxWidth: '460px', width: '100%', border: '1px solid #e8e6e0' }}>
@@ -285,7 +275,7 @@ function App() {
                   <div style={{ fontSize: '0.9rem', color: '#1a1a1a', lineHeight: '1.7', borderTop: '1px solid #f0ede6', paddingTop: '15px', marginTop: '5px' }}>
                     ธนาคารกสิกรไทย (KBANK)<br/>
                     หมายเลขบัญชี: <strong style={{ fontSize: '1.15rem', color: '#1a1a1a', letterSpacing: '0.5px' }}>151-2-87056-9</strong><br/>
-                    ชื่อบัญชี: <strong>บจก. ไทเกอร์ กรุ๊ป (TXGER GROUP)</strong><br/>
+                    ชื่อบัญชี: <strong>มารวย เพิ่มทอง (TXGER GROUP)</strong><br/>
                     ยอดเงินมัดจำ: <strong style={{ color: '#9a8c75', fontSize: '1.15rem' }}>{selectedRoom.price ? selectedRoom.price.toLocaleString() : 0}.00 บาท</strong>
                   </div>
                 </div>
