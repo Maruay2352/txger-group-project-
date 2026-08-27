@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 // ตัวดักจับท่อ API อัตโนมัติข้ามคลาวด์ (ใช้ได้ทั้งเครื่อง localhost:5002 และเซิร์ฟเวอร์จริงบนอินเทอร์เน็ต)
 const API_BASE_URL = window.location.hostname === 'localhost' 
-  ? 'http://localhost:5002' 
+  ? 'https://txger-backend.onrender.com' 
   : window.location.origin;
 
 function LuxuryImageSlideshow({ images, altText }) {
