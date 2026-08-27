@@ -21,10 +21,13 @@ app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Connect MongoDB
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB Connected Successfully'))
+// ดึงค่าจาก Environment Variable (MONGO_URI)
+const mongoURI = process.env.MONGO_URI || 'mongodb://localhost:27017/your_database';
+
+mongoose.connect(mongoURI)
+  .then(() => console.log('MongoDB Connected Successfully!'))
   .catch((err) => console.error('MongoDB Connection Error:', err));
+
 
 // Multer Config
 const storage = multer.diskStorage({
